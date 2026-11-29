@@ -368,7 +368,7 @@ for (int i = 0; i < espacios.size(); i++) {
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[60]]></Code>
+							<Code><![CDATA[uniform(0, 600)]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1795092610810</Id>
@@ -392,7 +392,7 @@ for (int i = 0; i < espacios.size(); i++) {
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[60]]></Code>
+							<Code><![CDATA[triangular(30, 60, 180)]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1795092627997</Id>
@@ -9926,7 +9926,7 @@ b.horaSolicitud = sortearHoraSolicitud();]]></Code>
 						<Parameter>
 							<Name><![CDATA[destinationNode]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[llegadaRio1]]></Code>
+								<Code><![CDATA[llegada1]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -11230,7 +11230,7 @@ b.setXY(uniform(660, 740), 110);]]></Code>
 						<Parameter>
 							<Name><![CDATA[destinationNode]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[llegadaRio2]]></Code>
+								<Code><![CDATA[llegada2]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -16894,7 +16894,7 @@ b.setXY(uniform(660, 740), 110);]]></Code>
 			<Name><![CDATA[Simulation]]></Name>
 			<CommandLineArguments><![CDATA[]]></CommandLineArguments>
 			<MaximumMemory>512</MaximumMemory>
-			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+			<RandomNumberGenerationType>randomSeed</RandomNumberGenerationType>
 			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
 			<SeedValue>1</SeedValue>
 			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
