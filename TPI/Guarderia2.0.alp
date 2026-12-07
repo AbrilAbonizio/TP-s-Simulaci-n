@@ -29,17 +29,6 @@ int estantes = 7;    // niveles verticales
 int lados = 2;       // dos unidades back-to-back
 int espaciosPorGalpon = columnas * estantes * lados;   // 210
 
-// Origen de cada galpón: AJUSTAR mirando la animación
-double origenX = 1100;
-double origenYG1 = 450;
-double origenYG2 = 710;
-double origenZ = 0;
-
-// 10 píxeles = 1 metro
-double separacionX = 66.67;
-double separacionY = 70;
-double separacionZ = 30;
-
 if (espacios.size() != espaciosPorGalpon * 2) {
     traceln("Error: hay " + espacios.size() + " espacios y se esperaban " + (espaciosPorGalpon * 2));
 }
@@ -63,23 +52,16 @@ for (int i = 0; i < espacios.size(); i++) {
     e.fila = estante;
     e.columna = columna;
 
-    double origenY = (galpon == 1) ? origenYG1 : origenYG2;
-    e.destinoX = origenX + columna * separacionX;
-    e.destinoY = origenY + lado * separacionY;
-    e.destinoZ = origenZ + estante * separacionZ;
-
     e.ocupado = false;
-    e.idEmbarcacionReservada = "";
-    
-     if (local >= 204) {            // los últimos 6 de cada galpón no existen
+
+    if (local >= 204) {            // los últimos 6 de cada galpón no existen
         e.ocupado = true;
-        e.idEmbarcacionReservada = "FUERA_DE_SERVICIO";
     }
 }
-	int nLanchas = (int) Math.round(nBotados * 0.62);
-	precargaLanchas.inject(nLanchas);
-	precargaMotos.inject(nBotados - nLanchas);
-	]]></StartupCode>
+
+int nLanchas = (int) Math.round(nBotados * 0.62);
+precargaLanchas.inject(nLanchas);
+precargaMotos.inject(nBotados - nLanchas);]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1790026647924</Id>
@@ -2676,30 +2658,6 @@ switch (maquinaRota) {
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
 					<ReturnType><![CDATA[Espacio]]></ReturnType>
-					<Id>1791850471150</Id>
-					<Name><![CDATA[buscarEspacio]]></Name>
-					<X>420</X><Y>940</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Parameter>
-						<Name><![CDATA[id]]></Name>
-						<Type><![CDATA[String]]></Type>
-					</Parameter>
-					<Body><![CDATA[for (int i = 0; i < espacios.size(); i++) {
-    Espacio e = espacios(i);
-
-    if (e.idEspacio.equals(id)) {
-        return e;
-    }
-}
-
-return null;]]></Body>
-				</Function>
-				<Function AccessType="default" StaticFunction="false">
-					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
-					<ReturnType><![CDATA[Espacio]]></ReturnType>
 					<Id>1791851246702</Id>
 					<Name><![CDATA[reservarEspacio]]></Name>
 					<X>420</X><Y>980</Y>
@@ -2728,7 +2686,6 @@ if (libres.isEmpty()) return null;
 Espacio e = libres.get(uniform_discr(0, libres.size() - 1));
 e.ocupado = true;
 b.espacioAsignado = e;
-b.idEspacioAsignado = e.idEspacio;
 return e;]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
@@ -2747,31 +2704,8 @@ return e;]]></Body>
 					</Parameter>
 					<Body><![CDATA[if (b.espacioAsignado != null) {
     b.espacioAsignado.ocupado = false;
-    b.espacioAsignado.idEmbarcacionReservada = "";
     b.espacioAsignado = null;
 }]]></Body>
-				</Function>
-				<Function AccessType="default" StaticFunction="false">
-					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
-					<ReturnType><![CDATA[int]]></ReturnType>
-					<Id>1791851364369</Id>
-					<Name><![CDATA[elegirGalpon]]></Name>
-					<X>420</X><Y>1040</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Body><![CDATA[int libres1 = 0, libres2 = 0;
-for (int i = 0; i < espacios.size(); i++) {
-    Espacio e = espacios(i);
-    if (!e.ocupado) { if (e.galpon == 1) libres1++; else libres2++; }
-}
-if (libres1 == 0 && libres2 == 0) return 0;   // no hay lugar
-if (libres1 == 0) return 2;
-if (libres2 == 0) return 1;
-// Ambos tienen lugar: elegir el de menor cola en el río
-if (enColaAsc1 == enColaAsc2) return randomTrue(0.5) ? 1 : 2;
-return (enColaAsc1 < enColaAsc2) ? 1 : 2;]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
@@ -5087,24 +5021,6 @@ return String.format(java.util.Locale.forLanguageTag("es-AR"),
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[galpon]]></Name>
-						</Parameter>
-						<Parameter>
-							<Name><![CDATA[destinoX]]></Name>
-						</Parameter>
-						<Parameter>
-							<Name><![CDATA[destinoY]]></Name>
-						</Parameter>
-						<Parameter>
-							<Name><![CDATA[destinoZ]]></Name>
-						</Parameter>
-						<Parameter>
-							<Name><![CDATA[largoMax]]></Name>
-						</Parameter>
-						<Parameter>
-							<Name><![CDATA[anchoMax]]></Name>
-						</Parameter>
-						<Parameter>
-							<Name><![CDATA[idEmbarcacionReservada]]></Name>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[ocupado]]></Name>
@@ -8601,7 +8517,7 @@ return String.format(java.util.Locale.forLanguageTag("es-AR"),
 					<Id>1794952668520</Id>
 					<Name><![CDATA[precargaMotos]]></Name>
 					<X>-1010</X><Y>1320</Y>
-					<Label><X>-5</X><Y>-20</Y></Label>
+					<Label><X>35</X><Y>15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
@@ -8849,7 +8765,7 @@ return String.format(java.util.Locale.forLanguageTag("es-AR"),
 					<Id>1794952872470</Id>
 					<Name><![CDATA[prepararPre]]></Name>
 					<X>-910</X><Y>1250</Y>
-					<Label><X>0</X><Y>-10</Y></Label>
+					<Label><X>-30</X><Y>-10</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
@@ -15557,21 +15473,6 @@ b.setXY(uniform(660, 740), 110);]]></Code>
 			</ExtendsReference>
 			<Parameters>
 				<Parameter>
-					<Name><![CDATA[idEmbarcacion]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[idEspacioAsignado]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[largo]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[ancho]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[almacenada]]></Name>
-				</Parameter>
-				<Parameter>
 					<Name><![CDATA[espacioAsignado]]></Name>
 				</Parameter>
 			</Parameters>
@@ -15785,21 +15686,6 @@ b.setXY(uniform(660, 740), 110);]]></Code>
 				<ClassName><![CDATA[Embarcacion]]></ClassName>
 			</ExtendsReference>
 			<Parameters>
-				<Parameter>
-					<Name><![CDATA[idEmbarcacion]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[idEspacioAsignado]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[largo]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[ancho]]></Name>
-				</Parameter>
-				<Parameter>
-					<Name><![CDATA[almacenada]]></Name>
-				</Parameter>
 				<Parameter>
 					<Name><![CDATA[espacioAsignado]]></Name>
 				</Parameter>
@@ -16303,111 +16189,6 @@ b.setXY(uniform(660, 740), 110);]]></Code>
 					</Properties>
 				</Variable>
 				<Variable Class="Parameter">
-					<Id>1791848692306</Id>
-					<Name><![CDATA[idEmbarcacion]]></Name>
-					<X>50</X><Y>50</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[String]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848692305</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848692309</Id>
-					<Name><![CDATA[idEspacioAsignado]]></Name>
-					<X>50</X><Y>100</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[String]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848692308</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848692312</Id>
-					<Name><![CDATA[largo]]></Name>
-					<X>50</X><Y>150</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[double]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848692311</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848692315</Id>
-					<Name><![CDATA[ancho]]></Name>
-					<X>50</X><Y>200</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[double]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848692314</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848692318</Id>
-					<Name><![CDATA[almacenada]]></Name>
-					<X>50</X><Y>250</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[boolean]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848692317</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
 					<Id>1791849151984</Id>
 					<Name><![CDATA[espacioAsignado]]></Name>
 					<X>50</X><Y>290</Y>
@@ -16590,132 +16371,6 @@ b.setXY(uniform(660, 740), 110);]]></Code>
 						<SdArray>false</SdArray>
 						<ParameterEditor>
 							<Id>1791848938641</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848938646</Id>
-					<Name><![CDATA[destinoX]]></Name>
-					<X>50</X><Y>150</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[double]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848938645</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848938649</Id>
-					<Name><![CDATA[destinoY]]></Name>
-					<X>50</X><Y>200</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[double]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848938648</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848938652</Id>
-					<Name><![CDATA[destinoZ]]></Name>
-					<X>50</X><Y>250</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[double]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848938651</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848938655</Id>
-					<Name><![CDATA[largoMax]]></Name>
-					<X>50</X><Y>300</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[double]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848938654</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848938658</Id>
-					<Name><![CDATA[anchoMax]]></Name>
-					<X>50</X><Y>350</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[double]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848938657</Id>
-							<EditorContolType>TEXT_BOX</EditorContolType>
-							<MinSliderValue><![CDATA[0]]></MinSliderValue>
-							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
-							<DelimeterType>NO_DELIMETER</DelimeterType>
-						</ParameterEditor>
-					</Properties>                 
-				</Variable>
-				<Variable Class="Parameter">
-					<Id>1791848938661</Id>
-					<Name><![CDATA[idEmbarcacionReservada]]></Name>
-					<X>50</X><Y>400</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>true</ShowLabel>
-					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
-						<Type><![CDATA[String]]></Type>
-						<UnitType><![CDATA[NONE]]></UnitType>
-						<SdArray>false</SdArray>
-						<ParameterEditor>
-							<Id>1791848938660</Id>
 							<EditorContolType>TEXT_BOX</EditorContolType>
 							<MinSliderValue><![CDATA[0]]></MinSliderValue>
 							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
