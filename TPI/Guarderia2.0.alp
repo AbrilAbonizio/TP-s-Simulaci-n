@@ -2631,7 +2631,7 @@ switch (maquinaRota) {
     case 2: ascensor1.set_capacity(0); break;
     case 3: ascensor2.set_capacity(0); break;
 }
-traceln("ROTURA t=" + time() + " | maquinaRota=" + maquinaRota + " | size_g1=" + grua1.size() + " | busy_g1=" + grua1.busy());]]></Action>
+]]></Action>
 				</Event>
 				<Event>
 					<Id>1795093391662</Id>
