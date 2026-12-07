@@ -2715,17 +2715,21 @@ return null;]]></Body>
 						<Name><![CDATA[galpon]]></Name>
 						<Type><![CDATA[int]]></Type>
 					</Parameter>
-					<Body><![CDATA[for (int i = 0; i < espacios.size(); i++) {
+					<Body><![CDATA[java.util.ArrayList<Espacio> libres = new java.util.ArrayList<Espacio>();
+for (int i = 0; i < espacios.size(); i++) {
     Espacio e = espacios(i);
     if (e.galpon == galpon && !e.ocupado) {
-        e.ocupado = true;
-        e.idEmbarcacionReservada = b.idEmbarcacion;
-        b.espacioAsignado = e;
-        b.idEspacioAsignado = e.idEspacio;
-        return e;
+        libres.add(e);
     }
 }
-return null;]]></Body>
+if (libres.isEmpty()) return null;
+
+// uniform_discr incluye ambos extremos
+Espacio e = libres.get(uniform_discr(0, libres.size() - 1));
+e.ocupado = true;
+b.espacioAsignado = e;
+b.idEspacioAsignado = e.idEspacio;
+return e;]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>VOID</ReturnModificator>
