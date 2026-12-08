@@ -302,7 +302,7 @@ precargaMotos.inject(nBotados - nLanchas);]]></StartupCode>
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[65]]></Code>
+							<Code><![CDATA[45]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1794952164207</Id>
@@ -2722,9 +2722,9 @@ return e;]]></Body>
 						<Type><![CDATA[double]]></Type>
 					</Parameter>
 					<Body><![CDATA[if (h < 10) return 1.0;
-if (h < 12) return 0.6;
-if (h < 16) return 0.15;
-return 0.05;]]></Body>
+if (h < 12) return 1.0;
+if (h < 16) return 0.285;
+return 0.143;]]></Body>
 				</Function>
 				<Function AccessType="default" StaticFunction="false">
 					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
