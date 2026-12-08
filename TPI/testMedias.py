@@ -14,11 +14,8 @@ metricas = {
     'wqGuardado':     'Tiempo medio espera en cola (min)',
     'tBotado':        'Tiempo medio de botado (min)',
     'tTotalGuardado': 'Tiempo total de guardado (min)',
-    'ascRetenido':    'Tiempo medio ascensor retenido (min)',
     'utilAsc1':       'Utilización Ascensor 1 (%)',
-    'utilAsc2':       'Utilización Ascensor 2 (%)',
     'utilGrua1':      'Utilización Grúa 1 (%)',
-    'utilGrua2':      'Utilización Grúa 2 (%)',
     'picoCola':       'Pico máximo de embarcaciones en cola'
 }
 
